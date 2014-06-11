@@ -1,6 +1,5 @@
-Welcome to the JakduK wiki!
 
-개발 계획안
+# 개발 계획안
 
 1. 관리자 페이지
 2. SSL 적용
