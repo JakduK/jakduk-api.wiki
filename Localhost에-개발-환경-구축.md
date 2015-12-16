@@ -8,6 +8,8 @@ JakduK 구동에 필요한것들에 대해 알아보자.
 * JDK 1.8.x
 * MongoDB 2.x.x
 * Tomcat > 8.x.x
+* git
+* Node.js의 bower
 
 ##있으면 좋고 없어도 상관 없음
 BtrFS는 스토리지 서버를 구축할때 이용한다. Localhost에서는 따로 스토리지 서버를 만드는것보다 Localhost 파일 시스템을 이용하는게 더 낫다. elasticsearch는 검색 엔진이다. 없어도 JakduK이 돌아가는데 큰 문제는없다. 검색만 못할뿐..
@@ -30,6 +32,26 @@ Apache Tomcat도 패키지 매니저로 설치하는것과 Apache Tomcat 홈페�
 
 [Apache Tomcat](http://tomcat.apache.org/)
 
+##git 설치##
+JakduK 프로젝트는 github.org 저장소에 올라가있으므로 git clone 명령어를 이용하여 소스 코드를 얻을 수 있다. git을 쓸수 없는 환경이라면 github.org에서 zip 파일로 다운로드 해도 된다. git은 Linux에서 쉽게 설치가 가능하다.
+
+Redhat
+
+`# yum install git`
+
+Debian
+
+`# sudo apt-get install git`
+
+##Node.js 및 bower 설치##
+프론트엔드 JS 파일 버전 관리를 해주는 bower를 사용하기 위해서는 Node.js가 먼저 설치되어야 한다.
+
+[Install Node.js](https://nodejs.org/en/)
+
+Node.js가 설치 되었다면 bower도 설치하자
+
+`# npm install -g bower`
+
 ##Eclipse 설치##
 Eclipse 최신 버전을 다운로드 하여 설치하자.
 
@@ -41,5 +63,38 @@ Localhost의 적당한 폴더에서 다음의 명령어를 실행한다.
 
 `# git clone https://github.com/Pyohwan/JakduK.git`
 
+JakduK에서 사용하는 JS파일들을 설치해야 한다.
+[JakduK 설치폴더]/jakduk-web 로 이동하여 bower 명령어를 실행한다.
+
+`# bower install`
+
+bower로 설치중 의존성이 있는 JS의 버전을 선택하지 못해 보기 중에 하나를 고르라고 한다. 아래의 예는 angular 버전을 고르라는 소린데 가장 높은 버전 1.4.8이 있는 5번을 선택하자. 이런식으로 다른 JS도 물어본다면 가장 높은 버전을 선택해 주면 된다.
+```
+Unable to find a suitable version for angular, please choose one:
+    1) angular#>=1.3.0 which resolved to 1.3.20 and is required by angular-bootstrap#0.14.3, angular-slick-carousel#3.1.3 
+    2) angular#~1.3.0 which resolved to 1.3.20 and is required by angular-slick#0.2.1 
+    3) angular#>= 1.2.0 which resolved to 1.3.20 and is required by angular-ladda#0.3.1 
+    4) angular#^1.1.5 which resolved to 1.3.20 and is required by angular-file-upload#2.2.0 
+    5) angular#1.4.8 which resolved to 1.4.8 and is required by angular-animate#1.4.8, angular-cookies#1.4.8, angular-sanitize#1.4.8, angular-touch#1.4.8 
+    6) angular#~1.4.0 which resolved to 1.4.8 and is required by angular-summernote#0.5.2, JakduK 
+    7) angular#>= 1.0.8 which resolved to 1.4.8 and is required by angular-lazy-img#1.2.2 
+    8) angular#>=1.2.0 which resolved to 1.4.8 and is required by ng-infinite-scroller-origin#1.2.1 
+    9) angular#^1.2.9 which resolved to 1.4.8 and is required by angular-loading-bar#0.8.0 
+    10) angular#^1.4.7 which resolved to 1.4.8 and is required by angular-bootstrap-lightbox#0.10.0Prefix the choice with ! to persist it to bower.json
+
+? Answer:: 
+```
+
+###Eclipse에서 JakduK 연동###
 Eclipse를 실행한다음 Import -> Maven -> existing Maven Projects 로 이동한 다음에 위에서 git clone 한 소스코드를 선택하자.
 
+Eclipse의 왼쪽 Project Explorer에 보면 jakduk-common, jakduk-parent, jakduk-web 세개의 프로젝트가 보인다면 제대로 된것이다.
+
+###Ecpipse에서 Tomcat 연동###
+Eclipse에서 Window -> Preferences -> Server -> Runtime Environments에서 Add 버튼을 누른다. 다운로드한 Tomcat 버전을 선택한 후 Tomcat을 설치한 경로를 지정해 주면 된다.
+
+Eclipse의 하단 창에서 Servers 탭을 눌러보면, Tomcat v8.0 Server at localhost [Stooped,Republish]가 있는데 이것을 더블클릭 하자. Server Locations의 Deploy path를 webapps로 바꾼다.
+![jakduk_eclipse01](https://cloud.githubusercontent.com/assets/1825642/11830215/1c4eb6ae-a3e6-11e5-9397-62b8e21a4a63.jpeg)
+
+Servers 탭의 Tomcat v8.0 Server at localhost [Stooped,Republish] 오른 클릭 -> Add and Remove 선택.
+왼쪽 Available에 있는 jakduk-web를 Configured로 옮긴다.
