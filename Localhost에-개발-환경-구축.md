@@ -88,8 +88,26 @@ Unable to find a suitable version for angular, please choose one:
 ###Eclipse에서 JakduK 연동###
 Eclipse를 실행한다음 Import -> Maven -> existing Maven Projects 로 이동한 다음에 위에서 git clone 한 소스코드를 선택하자.
 
-Eclipse의 왼쪽 Project Explorer에 보면 jakduk-common, jakduk-parent, jakduk-web 세개의 프로젝트가 보인다면 제대로 된것이다.
+Eclipse의 왼쪽 Project Explorer에 보면 jakduk-common, jakduk-parent, jakduk-web 세개의 프로젝트가 나오면 된다.
 
+###Localhost에 맞는 JakduK 설정###
+MongoDB 연결 정보가 있는 파일을 다음과 같이 고친다.
+
+/jakduk-web/resources-local/config/db/mongo.properties
+```
+mongo.db.name=jakduk_test
+mongo.host.name=localhost
+mongo.host.port=27017
+```
+
+게시판에서 그림을 업로드 시 저장되는 경로이다. 사용자 환경에 맞게 설정하면 된다.
+
+/jakduk-web/resources-local/config/storage/file.properties
+```
+storage.temp.path = /home/pyohwan/tmp
+storage.image.path = /home/pyohwan/storage/image/
+storage.thumbnail.path = /home/pyohwan/storage/thumbnail/
+```
 ###Ecpipse에서 Tomcat 연동###
 Eclipse에서 Window -> Preferences -> Server -> Runtime Environments에서 Add 버튼을 누른다. 다운로드한 Tomcat 버전을 선택한 후 Tomcat을 설치한 경로를 지정해 주면 된다.
 
@@ -98,3 +116,33 @@ Eclipse의 하단 창에서 Servers 탭을 눌러보면, Tomcat v8.0 Server at l
 
 Servers 탭의 Tomcat v8.0 Server at localhost [Stooped,Republish] 오른 클릭 -> Add and Remove 선택.
 왼쪽 Available에 있는 jakduk-web를 Configured로 옮긴다.
+
+##JakduK 실행##
+위의 과정을 모두 수행하였다면, Eclipse 하단의 Servers탭에서 Tomcat을 실행해볼 수 있다.
+브라우저에 다음의 주소를 입력해보자.
+[http://localhost:8080/jakduk-web/](http://localhost:8080/jakduk-web/)
+
+###JakduK 관리자 계정 생성###
+먼저 JakduK 관리자 계정이 필요하다. 관리자로 사용할 계정을 하나 생성하자.
+
+![_jakduk](https://cloud.githubusercontent.com/assets/1825642/11832753/36ccd07e-a3ff-11e5-857b-78d26f97d07f.png)
+
+현재 만들어진 계정의 권한은 '일반'이므로 '관리자'로 권한 상승이 필요하다.
+터미널에서 mongo를 실행하자.
+```
+> use jakduk_test;
+> db.user.find();
+{ "_id" : ObjectId("5670f3b2e4b03f3068a9e28d"), "_class" : "com.jakduk.model.db.User", "email" : "admin@jakduk.com", "username" : "admin", "password" : "60416e087212bb6baf068eafb9fd5d02ee3f65eb265c352e459b7aae27ee4aa225650b73d05123d7", "roles" : [ 10 ], "about" : "" }
+```
+
+방금 추가한 관리자 데이터가 하나 나온다. 이 관리자 계정의 roles에 관리자 권한인 '90'을 추가해 주어야 한다. _id 필드에 위에서 find()한 _id 값을 넣어주면 된다.
+```
+> db.user.update({"_id" : ObjectId("5670f3b2e4b03f3068a9e28d")}, {$set:{"roles" : [10,90]}});
+```
+
+JakduK 웹페이지로 돌아가서 관리자 계정으로 로그인 한 후 관리자 페이지에 접속한다.
+[http://localhost:8080/jakduk-web/admin](http://localhost:8080/jakduk-web/admin)
+
+Init Data 탭의 Init Board Category 항목을 선택하자.
+
+이것으로 Localhost에 JakduK 프로젝트 구축이 끝났다.
