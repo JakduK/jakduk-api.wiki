@@ -104,8 +104,7 @@ Tomcat의 경로는 다음과 같다.
 ![2015-12-19 00 49 48](https://cloud.githubusercontent.com/assets/1825642/11901179/7c02e3c8-a5ed-11e5-94e6-09ea6f16bba1.png)
 
 Deployment는 다음과 같이 설정한다.
-
-![2015-12-19 00 50 15](https://cloud.githubusercontent.com/assets/1825642/11901199/955e8f98-a5ed-11e5-94ad-ce34de37f959.png)
+![2016-01-03 22 44 02](https://cloud.githubusercontent.com/assets/1825642/12078991/831c126c-b26b-11e5-9d31-aef143168d6d.png)
 
 ###Localhost에 맞는 JakduK 설정###
 MongoDB 연결 정보가 있는 파일을 다음과 같이 고친다.
