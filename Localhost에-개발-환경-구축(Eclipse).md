@@ -125,7 +125,7 @@ storage.thumbnail.path = /home/pyohwan/storage/thumbnail/
 Eclipse에서 Window -> Preferences -> Server -> Runtime Environments에서 Add 버튼을 누른다. 다운로드한 Tomcat 버전을 선택한 후 Tomcat을 설치한 경로를 지정해 주면 된다.
 
 Eclipse의 하단 창에서 Servers 탭을 눌러보면, Tomcat v8.0 Server at localhost [Stooped,Republish]가 있는데 이것을 더블클릭 하자. Server Locations의 Deploy path를 webapps로 바꾼다.
-![jakduk_eclipse01](https://cloud.githubusercontent.com/assets/1825642/11830215/1c4eb6ae-a3e6-11e5-9397-62b8e21a4a63.jpeg)
+![jakduk_eclipse01](images/setup/eclipse_1.jpeg)
 
 Servers 탭의 Tomcat v8.0 Server at localhost [Stooped,Republish] 오른 클릭 -> Add and Remove 선택.
 왼쪽 Available에 있는 jakduk-web를 Configured로 옮긴다.
@@ -138,7 +138,7 @@ Servers 탭의 Tomcat v8.0 Server at localhost [Stooped,Republish] 오른 클릭
 ###JakduK 관리자 계정 생성###
 먼저 JakduK 관리자 계정이 필요하다. 관리자로 사용할 계정을 하나 생성하자.
 
-![_jakduk](https://cloud.githubusercontent.com/assets/1825642/11832753/36ccd07e-a3ff-11e5-857b-78d26f97d07f.png)
+![jakduk](images/setup/eclipse_2.png)
 
 현재 만들어진 계정의 권한은 '일반'이므로 '관리자'로 권한 상승이 필요하다.
 터미널에서 mongo를 실행하자.

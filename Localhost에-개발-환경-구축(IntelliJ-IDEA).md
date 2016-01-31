@@ -77,34 +77,34 @@ JakduK 프로젝트는 github.org 레포지터리에 소스코드가 올라가 �
 
 물론, 터미널에서 먼저 git clone 명령으로 소스 코드를 내려받기한 후, IntelliJ IDEA에서 Import Project 해도 된다. 하지만 이 문서에서는 Check out from Verstion Control 기준으로 설명하겠다.
 
-![2015-12-18 22 29 31](https://cloud.githubusercontent.com/assets/1825642/11897908/e05a3900-a5d6-11e5-9aea-e5738576b037.png)
+![2015-12-18 22 29 31](images/setup/idea_1.png)
 
 github를 선택하면 github.org의 계정 정보를 입력하라고 나올것이다. 계정 정보를 입력하고 다음과 같이 JakduK의 Repository URL을 입력하자.
 
-![2015-12-19 00 38 38](https://cloud.githubusercontent.com/assets/1825642/11900941/16604d2c-a5ec-11e5-88c7-5f9311d03237.png)
+![2015-12-19 00 38 38](images/setup/idea_2.png)
 
 왼쪽 화면의 Project 탭을 열어보면 다음과 같이 JakduK 모듈이 펼쳐질 것이다. (Maven 플러그인이 자동으로 설치되어 Dependency jar를 모두 가져왔다.)
 
-![jakduk_project01](https://cloud.githubusercontent.com/assets/1825642/11901007/8dc10028-a5ec-11e5-94d0-907b619294bf.png)
+![jakduk_project01](images/setup/idea_3.png)
 
 Project Structure 설정 창을 띄워서 Project SDK가 1.8인지 그리고 Project language level이 8 인지 확인하자.
 
-![2015-12-19 00 47 53](https://cloud.githubusercontent.com/assets/1825642/11901068/e35581b2-a5ec-11e5-8f84-fd7d187e6da7.png)
+![2015-12-19 00 47 53](images/setup/idea_4.png)
 
 이제 Tomcat을 설정할 차례다. 화면 우측 상단에 보면 Edit Configurations 버튼이 있다. 선택하자.
 
-![jakduk_edit_configurations01](https://cloud.githubusercontent.com/assets/1825642/11901103/19ec5f34-a5ed-11e5-9660-b2268a6b9f2f.png)
+![jakduk_edit_configurations01](images/setup/idea_5.png)
 
 왼쪽 화면에서 + 버튼을 눌러서 새 Tomcat Server를 만들고 다음과 같이 입력하자.
 
-![2015-12-19 00 50 23](https://cloud.githubusercontent.com/assets/1825642/11901141/4a494322-a5ed-11e5-9c28-9fabfd8f27db.png)
+![2015-12-19 00 50 23](images/setup/idea_6.png)
 
 Tomcat의 경로는 다음과 같다.
 
-![2015-12-19 00 49 48](https://cloud.githubusercontent.com/assets/1825642/11901179/7c02e3c8-a5ed-11e5-94e6-09ea6f16bba1.png)
+![2015-12-19 00 49 48](images/setup/idea_7.png)
 
 Deployment는 다음과 같이 설정한다.
-![2016-01-03 22 44 02](https://cloud.githubusercontent.com/assets/1825642/12078991/831c126c-b26b-11e5-9d31-aef143168d6d.png)
+![2016-01-03 22 44 02](images/setup/idea_8.png)
 
 ###Localhost에 맞는 JakduK 설정###
 MongoDB 연결 정보가 있는 파일을 다음과 같이 고친다.
@@ -156,7 +156,7 @@ Unable to find a suitable version for angular, please choose one:
 ###JakduK 관리자 계정 생성###
 먼저 JakduK 관리자 계정이 필요하다. 관리자로 사용할 계정을 하나 생성하자.
 
-![_jakduk](https://cloud.githubusercontent.com/assets/1825642/11832753/36ccd07e-a3ff-11e5-857b-78d26f97d07f.png)
+![jakduk](images/setup/idea_9.png)
 
 현재 만들어진 계정의 권한은 '일반'이므로 '관리자'로 권한 상승이 필요하다.
 터미널에서 mongo를 실행하자.
