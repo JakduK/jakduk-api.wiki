@@ -57,6 +57,8 @@ JakduK 프로젝트는 github.org 레포지터리에 소스코드가 올라가 �
 ###IntelliJ IDEA에서 JakduK 연동###
 맨 아래 Check out from Version Control을 선택하자. 
 
+jakduk-api의 git clone URL
+https://github.com/JakduK/jakduk-api.git
 물론, 터미널에서 먼저 git clone 명령으로 소스 코드를 내려받기한 후, IntelliJ IDEA에서 Import Project 해도 된다. 하지만 이 문서에서는 Check out from Verstion Control 기준으로 설명하겠다.
 
 ![2015-12-18 22 29 31](images/setup/idea_1.png)
