@@ -1,13 +1,13 @@
 #안내
-이 문서는 Localhost에서 JakduK 프로젝트 개발환경 구축에 대해 설명하는 문서이다.  
-이 문서에서는 IntelliJ IDEA를 통해 JakduK를 빌드하고 Localhost에서 실행해보는것 까지 알아볼 것이다.  
+이 문서는 Localhost에서 jakduk-api 프로젝트 개발환경 구축에 대해 설명하는 문서이다.  
+이 문서에서는 IntelliJ IDEA를 통해 jakduk-api를 빌드하고 Localhost에서 실행해보는것 까지 알아볼 것이다.  
 
 #히스토리
 * 2017.01.02 v0.7.7 반영
 * 2016.01.31 처음 등록
 
 #필요한 것들
-JakduK 구동에 필요한것들에 대해 알아보자.
+jakduk-api 구동에 필요한것들에 대해 알아보자.
 ##꼭 필요한 것들
 없으면 시작도 못하는 것들이다. 무조건 실치하자.
 * JDK 1.8.x
@@ -16,7 +16,7 @@ JakduK 구동에 필요한것들에 대해 알아보자.
 * Node.js의 bower
 
 ##있으면 좋고 없어도 상관 없음
-BtrFS는 스토리지 서버를 구축할때 이용한다. Localhost에서는 따로 스토리지 서버를 만드는것보다 Localhost 파일 시스템을 이용하는게 더 낫다. elasticsearch는 검색 엔진이다. 없어도 JakduK이 돌아가는데 큰 문제는없다. 검색만 못할뿐..
+BtrFS는 스토리지 서버를 구축할때 이용한다. Localhost에서는 따로 스토리지 서버를 만드는것보다 Localhost 파일 시스템을 이용하는게 더 낫다. elasticsearch는 검색 엔진이다. 없어도 jakduk-api이 돌아가는데 큰 문제는없다. 검색만 못할뿐..
 * BtrFS
 * elasticsearch 2.4.x
 
@@ -36,7 +36,7 @@ MongoDB 홈페이지에 가면 설치하는 방법을 쉽게 잘 설명해 두�
 [Install MongoDB](https://docs.mongodb.org/v3.0/administration/install-on-linux/)
 
 ##git 설치##
-JakduK 프로젝트는 github.org 저장소에 올라가있으므로 git clone 명령어를 이용하여 소스 코드를 얻을 수 있다. git을 쓸수 없는 환경이라면 github.org에서 zip 파일로 다운로드 해도 된다. git은 Linux에서 쉽게 설치가 가능하다.
+jakduk-api 프로젝트는 github.org 저장소에 올라가있으므로 git clone 명령어를 이용하여 소스 코드를 얻을 수 있다. git을 쓸수 없는 환경이라면 github.org에서 zip 파일로 다운로드 해도 된다. git은 Linux에서 쉽게 설치가 가능하다.
 
 Redhat
 
@@ -52,13 +52,14 @@ IntelliJ IDEA를 사용하기 위해서는 먼저 라이선스가 필요하다. 
 [Download IntelliJ IDEA](https://www.jetbrains.com/idea/#chooseYourEdition)
 
 ##JakduK 프로젝트 설치##
-JakduK 프로젝트는 github.org 레포지터리에 소스코드가 올라가 있다. IntelliJ IDEA에서 JakduK 프로젝트를 설치하고 연동하는 방법을 알아보자
+jakduk-api 프로젝트는 github.org 레포지터리에 소스코드가 올라가 있다. IntelliJ IDEA에서 JakduK 프로젝트를 설치하고 연동하는 방법을 알아보자
 
 ###IntelliJ IDEA에서 JakduK 연동###
 맨 아래 Check out from Version Control을 선택하자. 
 
 jakduk-api의 git clone URL
-https://github.com/JakduK/jakduk-api.git
+* https://github.com/JakduK/jakduk-api.git
+
 물론, 터미널에서 먼저 git clone 명령으로 소스 코드를 내려받기한 후, IntelliJ IDEA에서 Import Project 해도 된다. 하지만 이 문서에서는 Check out from Verstion Control 기준으로 설명하겠다.
 
 ![2015-12-18 22 29 31](images/setup/idea_1.png)
